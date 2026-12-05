@@ -22,7 +22,7 @@ const HeaderMobile = () => {
       <motion.div
          className={`
             header__mobile
-            page-width
+            elementor-container
             ${navbarOpen ? 'header__mobile--open' : ''}
           `}
         initial={{ x: -30, opacity: 0 }}

@@ -1,11 +1,5 @@
-import { 
-  useState, 
-  useRef, 
-  useEffect, 
-  useId, 
-  memo 
-} from "react";
-import type { KeyboardEvent } from "react";
+import { memo } from "react";
+import * as Select from "@radix-ui/react-select";
 import type { DraftFilters } from "../../schemas/filters";
 
 type SelectOption<T extends string> = {
@@ -29,205 +23,66 @@ function CustomSelect<K extends keyof DraftFilters>({
   updateDraft,
   options,
 }: CustomSelectProps<K>) {
-  
-console.log("Render CustomSelect:", value);
-  const [open, setOpen] = useState(false);
-  const [highlightedIndex, setHighlightedIndex] = useState(0);
-
-  const ref = useRef<HTMLDivElement | null>(null);
-  const listRef = useRef<HTMLUListElement | null>(null);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
-
-  const listboxId = useId();
-
-  const selectedIndex = options.findIndex(
-    (o) => o.value === value
-  );
-
-  const selected =
-    selectedIndex >= 0 ? options[selectedIndex] : options[0];
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        ref.current &&
-        !ref.current.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener(
-      "mousedown",
-      handleClickOutside
-    );
-
-    return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleClickOutside
-      );
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const index = selectedIndex >= 0 ? selectedIndex : 0;
-
-      requestAnimationFrame(() => {
-      const el = document.getElementById(
-        `${listboxId}-option-${index}`
-      );
-
-      el?.scrollIntoView({
-        block: "nearest",
-      });
-    });
-  }, [open, selectedIndex, listboxId]);
-
-  const selectOption = (index: number) => {
-    const option = options[index];
-
-    if (!option) return;
-
-    updateDraft(filterKey, option.value);
-    setOpen(false);
-
-    requestAnimationFrame(() => {
-      buttonRef.current?.focus();
-    });
-  };
-
-  const handleKeyDown = (
-    e: KeyboardEvent<HTMLButtonElement>
-  ) => {
-    if (!open) {
-      if (
-        ["ArrowDown", "ArrowUp", "Enter", " "].includes(
-          e.key
-        )
-      ) {
-        e.preventDefault();
-        setOpen(true);
-      }
-
-      return;
-    }
-
-    switch (e.key) {
-      case "ArrowDown":
-        e.preventDefault();
-
-        setHighlightedIndex(
-          (prev) => (prev + 1) % options.length
-        );
-
-        break;
-
-      case "ArrowUp":
-        e.preventDefault();
-
-        setHighlightedIndex((prev) =>
-          prev === 0
-            ? options.length - 1
-            : prev - 1
-        );
-
-        break;
-
-      case "Enter":
-      case " ":
-        e.preventDefault();
-        selectOption(highlightedIndex);
-        break;
-
-      case "Escape":
-        setOpen(false);
-
-        requestAnimationFrame(() => {
-          buttonRef.current?.focus();
-        });
-
-        break;
-
-      case "Tab":
-        setOpen(false);
-        break;
-    }
-  };
+  const selected = options.find((option) => option.value === value);
 
   return (
-    <div
-      ref={ref}
-      className={`custom-select`}
-    >
-      <button
-        ref={buttonRef}
-        type="button"
-        className={`
-          custom-select__trigger 
-          padding-item
-          text-font-light
-          ${open ? "is-open" : ""}
-        `}
-        onClick={() => setOpen((prev) => !prev)}
-        onKeyDown={handleKeyDown}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={listboxId}
-        aria-activedescendant={
-          open
-            ? `${listboxId}-option-${highlightedIndex}`
-            : undefined
+    <div className="custom-select">
+      <Select.Root
+        value={typeof value === "string" ? value : undefined}
+        onValueChange={(newValue) =>
+          updateDraft(filterKey, newValue as DraftFilters[K])
         }
       >
-        <span className="custom-select__value h5-input">
-          {selected
-            ? `— ${selected.label} —`
-            : "Wybierz opcję"}
-        </span>
-
-        <span
-          className="custom-select__icon"
-          aria-hidden="true"
-        />
-      </button>
-
-      {open && (
-        <ul
-          ref={listRef}
-          id={listboxId}
-          role="listbox"
-          className="custom-select__menu"
+        <Select.Trigger
+          className="custom-select__trigger text-font-light btn"
         >
-          {options.map((opt, index) => {
-            const isSelected = value === opt.value;
+          <span
+            className="
+              custom-select__value
+              font-input-family
+              h5-input
+              padding-item
+            "
+          >
+            {selected
+              ? `— ${selected.label} —`
+              : "Wybierz opcję"}
+          </span>
 
-            return (
-              <li
-                key={opt.value}
-                id={`${listboxId}-option-${index}`}
-                role="option"
-                aria-selected={isSelected}
-                className={`
-                  custom-select__option 
-                  input-text 
-                  ${isSelected ? "is-selected" : ""
-                }`}
-                onMouseEnter={() =>
-                  setHighlightedIndex(index)
-                }
-                onClick={() => selectOption(index)}
-              >
-                <span className="custom-select__option-text">
-                  {opt.label}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+          <span
+            className="custom-select__icon padding-item"
+            aria-hidden="true"
+          />
+        </Select.Trigger>
+
+        <Select.Portal>
+          <Select.Content
+            className="custom-select__menu"
+            position="popper"
+            sideOffset={0}
+            align="start"
+          >
+            <Select.Viewport>
+              {options.map((option, index) => (
+                <Select.Item
+                  key={option.value}
+                  value={option.value}
+                  className="custom-select__option input-text"
+                >
+                  <Select.ItemText>
+                    <span
+                      className="custom-select__option-text"
+                      data-first-option={index === 0 || undefined}
+                    >
+                      {option.label}
+                    </span>
+                  </Select.ItemText>
+                </Select.Item>
+              ))}
+            </Select.Viewport>
+          </Select.Content>
+        </Select.Portal>
+      </Select.Root>
     </div>
   );
 }

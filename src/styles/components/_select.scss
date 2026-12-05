@@ -1,0 +1,155 @@
+@use '@/styles/abstracts/index' as *;
+
+.custom-select {
+  position: relative;
+  width: 100%;
+
+  &__trigger {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    & > * {
+      cursor: default;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      box-shadow: 0 10px 15px -10px var(--color-very-light-blue);
+    }
+
+    &:focus {
+      background-color: var(--color-white);
+      outline: none;
+    }
+
+    &[data-state="open"] {
+      background-color: var(--color-white);
+    }
+  }
+
+  &__value {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 100%;
+
+    border-left: 1px solid var(--color-smoke-white);
+    box-sizing: border-box;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      width: 0;
+      height: 0;
+
+      content: "";
+
+      border-top: 6px solid $color-orange-brown;
+      border-right: 6px solid transparent;
+      border-left: 6px solid transparent;
+
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &__trigger[data-state="open"] &__icon::after {
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+
+  &__menu {
+    z-index: 100;
+
+    width: var(--radix-select-trigger-width);
+    max-height: var(--radix-select-content-available-height);
+
+    overflow: hidden;
+
+    color: var(--color-font-light);
+
+    background: var(--color-white);
+    border: 1px solid var(--color-smoke-white);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+
+    padding: 10px 12px;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: background 0.15s ease;
+
+    &[data-highlighted] {
+      color: $color-white;
+      background: $color-orange-brown;
+    }
+
+    &[data-state="checked"] {
+      color: $color-white;
+      background: $color-orange-brown;
+    }
+
+    &:first-child[data-state="checked"] {
+      .custom-select__option-text::before,
+      .custom-select__option-text::after {
+        background-color: $color-white;
+      }
+    }
+  }
+
+  &__option-text {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    font-size: 0.85rem;
+    text-align: center;
+    white-space: nowrap;
+
+    pointer-events: none;
+  }
+
+  &__option:first-child &__option-text::before,
+  &__option:first-child &__option-text::after {
+    flex: 1;
+
+    height: 1px;
+
+    content: "";
+
+    background: var(--color-font-light);
+  }
+
+  &__option:first-child &__option-text::before {
+    margin-right: 10px;
+  }
+
+  &__option:first-child &__option-text::after {
+    margin-left: 10px;
+  }
+}

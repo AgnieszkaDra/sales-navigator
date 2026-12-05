@@ -105,6 +105,7 @@ const SalesNavigator = () => {
             grid--2-col-tablet-down
             grid--3-col-desktop
             padding-top-standard
+            padding-bottom-standard
           "
         >
           <div className="grid__item">
@@ -150,6 +151,8 @@ const SalesNavigator = () => {
             id="extra-filters"
             className="
               filters__more
+              padding-top-standard
+              padding-bottom-standard
               grid
               grid--2-col
               grid--3-col-tablet-down
@@ -172,6 +175,7 @@ const SalesNavigator = () => {
         <div className="
           sales-navigator__actions 
           padding-top-standard
+          padding-bottom-standard
         ">
           <button
             type="button"
@@ -179,6 +183,8 @@ const SalesNavigator = () => {
               more-filters-button 
               btn 
               padding-item
+              background-orange-brown
+              text-white
             "
             onClick={() =>
               setShowMoreFilters((prev) => !prev)
@@ -192,6 +198,8 @@ const SalesNavigator = () => {
             type="button"
             className="
               search-button 
+              background-orange-brown
+              text-white
               btn 
               padding-item
             "

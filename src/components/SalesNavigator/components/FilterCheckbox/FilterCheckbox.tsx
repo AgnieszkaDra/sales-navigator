@@ -1,4 +1,5 @@
-import { memo }  from "react";
+import { memo } from "react";
+import * as Checkbox from "@radix-ui/react-checkbox";
 import type { DraftFilters } from "../../schemas/filters";
 
 interface FilterCheckboxProps {
@@ -11,20 +12,29 @@ interface FilterCheckboxProps {
   ) => void;
 }
 
-const FilterCheckbox = (
-  ({ filterKey, label, checked, updateDraft }: FilterCheckboxProps) => {
-    
-    return (
-      <label>
-        <input
-          type="checkbox"
-          checked={checked}
-          onChange={() => updateDraft(filterKey, !checked)}
-        />
-        {label}
-      </label>
-    );
-  }
-);
+const FilterCheckbox = ({
+  filterKey,
+  label,
+  checked,
+  updateDraft,
+}: FilterCheckboxProps) => {
+  return (
+    <label className="checkbox input-font-size text-font-light">
+      <Checkbox.Root
+        className="checkbox__input"
+        checked={checked}
+        onCheckedChange={(value) =>
+          updateDraft(filterKey, value === true)
+        }
+      >
+        <Checkbox.Indicator className="checkbox__indicator">
+          ✓
+        </Checkbox.Indicator>
+      </Checkbox.Root>
+
+      <span>{label}</span>
+    </label>
+  );
+};
 
 export default memo(FilterCheckbox);

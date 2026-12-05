@@ -1,0 +1,60 @@
+@use '@/styles/abstracts/index' as *;
+
+.checkbox {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: start;
+  gap: 10px;
+
+  width: fit-content;
+
+  cursor: pointer;
+  user-select: none;
+
+  &__input {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: var(--color-smoke-white);
+    border: transparent;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+    &[data-state="checked"] {
+      background-color: var(--color-orange-brown);
+      border-color: var(--color-orange-brown);
+    }
+
+    &[data-state="unchecked"] {
+      &::after {
+        width: 6px;
+        height: 6px;
+
+        content: "";
+        background: var(--color-orange-brown);
+        border-radius: 50%;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-orange-brown;
+      outline-offset: 3px;
+    }
+  }
+
+  &__indicator {
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1;
+  }
+}

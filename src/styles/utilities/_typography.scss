@@ -1,43 +1,7 @@
+@use '../abstracts' as *;
 @use "sass:map";
-@use './sizes' as sizes;
+@use '../abstracts/sizes' as sizes;
 
-@mixin fluid-type-preset($name) {
-  $preset: map.get($typography, $name);
-  font-size: clamp(
-    map.get($preset, min),
-    map.get($preset, vw),
-    map.get($preset, max)
-  );
-}
-
-$typography: (
-  h1-header:  (min: 2rem,   vw: 5vw,   max: 2.75rem), 
-  //h1-subpage: (min: 1.7rem, vw: 3vw,   max: 2.125rem), 
-  h2-header:  (min: 1rem,   vw: 2.6vw,   max: 1.75rem),  
-  //h2-subpage: (min: 1.625rem, vw: 2.7vw, max: 2.375rem), 
-  h1-subpage: (
-    min: 1.7rem,
-    vw: 3vw,
-    max: 2.125rem
-),
-
-h2-subpage: (
-    min: 1.625rem,
-    vw: 2.7vw,
-    max: 1.5rem
-),
-  h2-title:   (min: 1.625rem, vw: 2.7vw, max: 2.375rem), 
-  h3-title: (min: 1.25rem,  vw: 2vw,   max: 1.5rem),
-  h3-subpage: (
-    min: 1.125rem,
-    vw: 1.8vw,
-    max: 1.375rem
-  ),  
-  h4-title: (min: 1.125rem, vw: 1.6vw, max: 1.25rem), 
-  h5-lead:  (min: 0.9rem,   vw: 1.2vw, max: 1rem),     
-  paragraph: (min: 1rem, vw: 1.5vw, max: 1.125rem), 
-  input: (min: 0.875rem, vw: 0.875rem, max: 0.875rem),
-);
 
 .h1-header {
   @include fluid-type-preset(h1-header);
@@ -117,7 +81,7 @@ h2-subpage: (
   letter-spacing: normal;
 }
 
-.h5-input {
+.input-font-size {
   @include fluid-type-preset(input);
   display: block;
   width: 100%;
@@ -150,10 +114,4 @@ h2-subpage: (
   text-transform: uppercase;
 }
 
-.text-white {
-  color: var(--color-smokeWhite);
-}
 
-.text-black {
-  color: var(--color-black);
-}

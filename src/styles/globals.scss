@@ -1,6 +1,7 @@
 @use "sass:map";
 @use './abstracts/index' as *;
-@use 'utilities/colors';
+@use 'utilities';
+@use 'components';
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
@@ -12,7 +13,7 @@
   //--font-header-family: 'Raleway', serif; //jest
   //--font-secondary-family: 'Roboto Slab', serif;
   //--font-secondary-family: 'Inter', Arial, sans-serif;
-  --font-third-family: 'Manrope', sans-serif; //
+  --font-input-family: 'Manrope', sans-serif; //
   --global-typography-primary-font-weight: 600;
   --font-heading-style: normal;
   --font-heading-scale: 1;
@@ -25,6 +26,7 @@
   --item-margin: 10px;
   --item-padding: 10px 20px;
   --standard-padding-top: 36px;
+  --standard-padding-bottom: 36px;
   --grid-mobile-vertical-spacing: 1rem;
   --grid-mobile-horizontal-spacing: 2rem;
   --grid-desktop-vertical-spacing: 2rem;
@@ -100,9 +102,8 @@ h1, .h1-font {
 }
 
 
-
 .page-width {
-  padding: 0 2rem;
+  padding: 0 4rem;
    @include respond(lg) {
       width: min(
     calc(100% - 2 * var(--page-padding)),
@@ -143,19 +144,6 @@ h1, .h1-font {
     margin: 0 auto;
 }
 
-.btn {
-  display: inline-block;
-  //padding: 0.6em 1.2em;
-  font-size: 1rem;
-  font-family: inherit;
-  color: $color-white;
-  background-color: $color-orange-brown;
-  border: none;
-  text-decoration: none;
-  text-align: center;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
 .grid {
   display: grid;
   list-style: none;
@@ -176,6 +164,10 @@ h1, .h1-font {
 
 .grid--1-col {
   grid-template-columns: 1fr;
+}
+
+.grid--2-col {
+  grid-template-columns: 1fr 1fr;
 }
 
 @include respond(md) {
@@ -205,6 +197,7 @@ h1, .h1-font {
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
 .span-2 {
   grid-column: span 2;
 }
@@ -267,18 +260,6 @@ h1, .h1-font {
 
 .border-text {
   border-color: var(--color-text);
-}
-
-.background-white {
-  background-color: var(--color-smoke-white);
-}
-
-.background-black {
-  background-color: var(--color-black);
-}
-
-.background-orangeBrown {
-  background-color: var(--color-orange-brown);
 }
 
 .center {
@@ -369,6 +350,10 @@ h1, .h1-font {
 
 .padding-top-standard {
   padding-top: var(--standard-padding-top);
+}
+
+.padding-bottom-standard {
+  padding-bottom: var(--standard-padding-bottom);
 }
 
 

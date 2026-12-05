@@ -21,7 +21,7 @@ const items: Record<number, MenuLink> = {
     id: 4,
     label: "Napisz do nas",
     path: "Napisz do nas",
-    className: "menu__link--contact-form padding-2 background-orangeBrown",
+    className: "menu__link--contact-form padding-2 background-orange-brown",
   },
 };
 
