@@ -8,8 +8,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 44px;
 
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
 
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    
     & > * {
       cursor: default;
       pointer-events: none;

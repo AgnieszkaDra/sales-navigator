@@ -25,8 +25,11 @@
   --page-padding: 1rem;
   --item-margin: 10px;
   --item-padding: 10px 20px;
+  --item-padding--small: 6px 14px;
   --standard-padding-top: 36px;
   --standard-padding-bottom: 36px;
+  --standard-margin-top: 36px;
+  --standard-margin-bottom: 36px;
   --grid-mobile-vertical-spacing: 1rem;
   --grid-mobile-horizontal-spacing: 2rem;
   --grid-desktop-vertical-spacing: 2rem;
@@ -103,7 +106,7 @@ h1, .h1-font {
 
 
 .page-width {
-  padding: 0 4rem;
+  padding: 0 2rem;
    @include respond(lg) {
       width: min(
     calc(100% - 2 * var(--page-padding)),
@@ -332,9 +335,7 @@ h1, .h1-font {
 //   padding-top: 36px;
 // }
 
-.padding-item {
-  padding: var(--item-padding);
-}
+
 
 .uppercase {
   text-transform: uppercase;
@@ -344,17 +345,6 @@ h1, .h1-font {
   font-weight: bold;
 }
 
-.margin-item {
- margin-bottom: var(--item-margin);
-}
-
-.padding-top-standard {
-  padding-top: var(--standard-padding-top);
-}
-
-.padding-bottom-standard {
-  padding-bottom: var(--standard-padding-bottom);
-}
 
 
 

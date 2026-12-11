@@ -21,8 +21,6 @@ import type { DraftFilters } from "./schemas/filters";
 
 import { filterProperties } from "./utils/filterProperties";
 
-import "./styles/_index.scss";
-
 const SalesNavigator = () => {
   
   const { properties } = useProperties();
@@ -209,10 +207,11 @@ const SalesNavigator = () => {
           </button>
         </div>
 
-        {/* Wyniki */}
-        <div ref={listRef}>
-          <SalesNavigatorResults results={filtered} />
-        </div>
+        <SalesNavigatorResults
+          results={filtered}
+          listRef={listRef}
+        />
+    
 
       </div>
     </section>

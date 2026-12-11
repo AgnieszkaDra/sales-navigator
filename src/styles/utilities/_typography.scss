@@ -114,4 +114,30 @@
   text-transform: uppercase;
 }
 
+.margin-item {
+ margin-bottom: var(--item-margin);
+}
 
+.padding-item {
+  padding: var(--item-padding);
+}
+
+.padding-item--small {
+  padding: var(--item-padding--small);
+}
+
+.padding-top-standard {
+  padding-top: var(--standard-padding-top);
+}
+
+.padding-bottom-standard {
+  padding-bottom: var(--standard-padding-bottom);
+}
+
+.margin-top-standard {
+  margin-top: var(--standard-margin-top);
+}
+
+.margin-bottom-standard {
+  margin-bottom: var(--standard-margin-bottom);
+}

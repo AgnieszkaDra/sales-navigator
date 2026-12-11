@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Menu, Logo } from '../../ui';
-import './header.scss';
+import './styles/_index.scss';
 
 const Header = () => {
   return (

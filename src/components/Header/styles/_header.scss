@@ -1,5 +1,7 @@
 @use "sass:map";
-@use '../../styles/abstracts/index' as *;
+@use '@/styles/abstracts/index.scss' as *;
+@use '@/styles/utilities/index' as *;
+@use '@/styles/components/index' as *;
 
 .header {
   position: relative;
